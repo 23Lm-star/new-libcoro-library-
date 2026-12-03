@@ -1,0 +1,960 @@
+{
+  "schema": "coro.test.cases/1",
+  "cases": [
+    {
+      "id": "unit.contract",
+      "category": "unit",
+      "target": "ContractHandlingTests",
+      "args": [],
+      "timeoutSec": 300,
+      "labels": [
+        "unit"
+      ],
+      "presets": [
+        "smoke",
+        "core",
+        "full"
+      ],
+      "parser": "catch2_json"
+    },
+    {
+      "id": "unit.state_transition",
+      "category": "unit",
+      "target": "StateTransitionTests",
+      "args": [],
+      "timeoutSec": 300,
+      "labels": [
+        "unit"
+      ],
+      "presets": [
+        "smoke",
+        "core",
+        "full"
+      ],
+      "parser": "catch2_json"
+    },
+    {
+      "id": "sched.enhancements",
+      "category": "sched",
+      "target": "test_scheduler_enhancements",
+      "args": [],
+      "timeoutSec": 300,
+      "labels": [
+        "sched"
+      ],
+      "presets": [
+        "smoke",
+        "core",
+        "sched",
+        "full"
+      ],
+      "parser": "exitcode"
+    },
+    {
+      "id": "sched.reference_model",
+      "category": "sched",
+      "target": "test_reference_model",
+      "args": [],
+      "timeoutSec": 600,
+      "labels": [
+        "sched"
+      ],
+      "presets": [
+        "core",
+        "sched",
+        "full"
+      ],
+      "parser": "exitcode"
+    },
+    {
+      "id": "sched.test07_priority",
+      "category": "sched",
+      "target": "test07_priority_scheduling",
+      "args": [],
+      "timeoutSec": 600,
+      "labels": [
+        "sched"
+      ],
+      "presets": [
+        "core",
+        "sched",
+        "full"
+      ],
+      "parser": "exitcode"
+    },
+    {
+      "id": "sched.longrun.32.balanced",
+      "category": "sched",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "32",
+        "--dist",
+        "balanced",
+        "--target",
+        "200000",
+        "--seed",
+        "305419896"
+      ],
+      "timeoutSec": 900,
+      "labels": [
+        "sched",
+        "longrun"
+      ],
+      "presets": [
+        "sched",
+        "full"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "sched.longrun.matrix",
+      "category": "sched",
+      "target": "test_long_run_stability",
+      "args": [],
+      "timeoutSec": 3600,
+      "labels": [
+        "sched",
+        "longrun"
+      ],
+      "presets": [
+        "full"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "catch2.scheduler_harness_smoke",
+      "category": "sched",
+      "target": "SchedulerHarnessSmoke",
+      "args": [],
+      "timeoutSec": 120,
+      "labels": [
+        "catch2",
+        "sched"
+      ],
+      "presets": [
+        "smoke",
+        "core",
+        "sched",
+        "full"
+      ],
+      "parser": "catch2_json"
+    },
+    {
+      "id": "io.echo64.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          32,
+          128
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "echo64",
+        "--duration",
+        "2500",
+        "--seed",
+        "305420001"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "io.echo1k.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          32,
+          128
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "echo1k",
+        "--duration",
+        "2500",
+        "--seed",
+        "305420002"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "io.stream.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          32,
+          128
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "stream",
+        "--duration",
+        "2500",
+        "--seed",
+        "305420003"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "io.mixed.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          32,
+          128
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "mixed",
+        "--duration",
+        "2500",
+        "--seed",
+        "305420004"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "io.storm.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          32,
+          128
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "storm",
+        "--duration",
+        "2500",
+        "--seed",
+        "305420005"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "io.event.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          32,
+          128
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "event",
+        "--duration",
+        "2500",
+        "--seed",
+        "305420006"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io",
+        "control"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "io.c2_native.128",
+      "category": "io",
+      "target": "test_io_stress_c2",
+      "args": [
+        "--size",
+        "128",
+        "--duration",
+        "5000"
+      ],
+      "timeoutSec": 300,
+      "labels": [
+        "io",
+        "control"
+      ],
+      "presets": [
+        "io",
+        "full"
+      ],
+      "parser": "c2",
+      "retries": 1
+    },
+    {
+      "id": "stress.echo64.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "echo64",
+        "--duration",
+        "5000",
+        "--seed",
+        "305421001"
+      ],
+      "timeoutSec": 1200,
+      "labels": [
+        "io",
+        "stress"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "stress.echo1k.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "echo1k",
+        "--duration",
+        "5000",
+        "--seed",
+        "305421002"
+      ],
+      "timeoutSec": 1200,
+      "labels": [
+        "io",
+        "stress"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "stress.stream.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "stream",
+        "--duration",
+        "5000",
+        "--seed",
+        "305421003"
+      ],
+      "timeoutSec": 1200,
+      "labels": [
+        "io",
+        "stress"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "stress.mixed.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "mixed",
+        "--duration",
+        "5000",
+        "--seed",
+        "305421004"
+      ],
+      "timeoutSec": 1200,
+      "labels": [
+        "io",
+        "stress"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "stress.storm.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "storm",
+        "--duration",
+        "5000",
+        "--seed",
+        "305421005"
+      ],
+      "timeoutSec": 1200,
+      "labels": [
+        "io",
+        "stress"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "stress.event.{size}",
+      "category": "io",
+      "target": "test_io_stress",
+      "matrix": {
+        "size": [
+          512,
+          1024
+        ]
+      },
+      "args": [
+        "--size",
+        "{size}",
+        "--load",
+        "event",
+        "--duration",
+        "5000",
+        "--seed",
+        "305421006"
+      ],
+      "timeoutSec": 1200,
+      "labels": [
+        "io",
+        "control"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "iostress",
+      "retries": 1
+    },
+    {
+      "id": "stress.c2_native.512",
+      "category": "io",
+      "target": "test_io_stress_c2",
+      "args": [
+        "--size",
+        "512",
+        "--duration",
+        "5000"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "io",
+        "control",
+        "stress"
+      ],
+      "presets": [
+        "stress",
+        "full"
+      ],
+      "parser": "c2",
+      "retries": 1
+    },
+    {
+      "id": "biz.workflow_demo",
+      "category": "business",
+      "target": "test_workflow_demo",
+      "args": [],
+      "timeoutSec": 300,
+      "labels": [
+        "business"
+      ],
+      "presets": [
+        "business",
+        "core",
+        "full"
+      ],
+      "parser": "business"
+    },
+    {
+      "id": "biz.workflow_load_demo",
+      "category": "business",
+      "target": "test_workflow_load_demo",
+      "args": [],
+      "timeoutSec": 300,
+      "labels": [
+        "business"
+      ],
+      "presets": [
+        "business",
+        "full"
+      ],
+      "parser": "business"
+    },
+    {
+      "id": "biz.socket_stress",
+      "category": "business",
+      "target": "test_socket_stress",
+      "args": [],
+      "timeoutSec": 300,
+      "labels": [
+        "business"
+      ],
+      "presets": [
+        "business",
+        "full"
+      ],
+      "parser": "business"
+    },
+    {
+      "id": "soak.io.mixed",
+      "category": "soak",
+      "target": "test_io_stress",
+      "args": [
+        "--size",
+        "128",
+        "--load",
+        "mixed",
+        "--duration",
+        "600000",
+        "--seed",
+        "305419904"
+      ],
+      "timeoutSec": 900,
+      "labels": [
+        "soak",
+        "io"
+      ],
+      "presets": [
+        "soak"
+      ],
+      "parser": "iostress"
+    },
+    {
+      "id": "perf.matrix",
+      "category": "perf",
+      "script": "tests/bench/runner/run_matrix.py",
+      "args": [
+        "--models",
+        "single-conn-sequential,iocp-1,thread-per-conn,coro-1hub,coro-4hub,coro-8hub",
+        "--conns",
+        "1,128",
+        "--trials",
+        "2",
+        "--warmup",
+        "1",
+        "--duration",
+        "3",
+        "--pause",
+        "0.5",
+        "--bin",
+        "{bin}",
+        "--out",
+        "{out}"
+      ],
+      "timeoutSec": 1800,
+      "labels": [
+        "perf"
+      ],
+      "presets": [
+        "perf",
+        "full"
+      ],
+      "parser": "bench_jsonl"
+    },
+    {
+      "id": "perf.analyze",
+      "category": "perf",
+      "script": "tests/bench/runner/analyze.py",
+      "args": [
+        "--in",
+        "{run}/perf.matrix.bench.jsonl",
+        "--out",
+        "{run}/PERF_REPORT.md",
+        "--baseline",
+        "single-conn-sequential,iocp-1,thread-per-conn"
+      ],
+      "timeoutSec": 300,
+      "labels": [
+        "perf"
+      ],
+      "presets": [
+        "perf",
+        "full"
+      ],
+      "parser": "exitcode"
+    },
+    {
+      "id": "cpu.baseline.echo64.128",
+      "category": "cpu",
+      "target": "test_io_stress",
+      "args": [
+        "--size",
+        "128",
+        "--load",
+        "echo64",
+        "--duration",
+        "5000",
+        "--seed",
+        "305430001"
+      ],
+      "timeoutSec": 300,
+      "labels": [
+        "cpu",
+        "io"
+      ],
+      "presets": [
+        "cpu",
+        "full"
+      ],
+      "parser": "iostress"
+    },
+    {
+      "id": "cpu.contend.echo64.128",
+      "category": "cpu",
+      "target": "test_io_stress",
+      "args": [
+        "--size",
+        "128",
+        "--load",
+        "echo64",
+        "--duration",
+        "5000",
+        "--seed",
+        "305430001"
+      ],
+      "background": [
+        {
+          "target": "cpu_burner",
+          "args": [
+            "--threads",
+            "4",
+            "--duration",
+            "30"
+          ]
+        }
+      ],
+      "timeoutSec": 300,
+      "labels": [
+        "cpu",
+        "io"
+      ],
+      "presets": [
+        "cpu",
+        "full"
+      ],
+      "parser": "iostress"
+    },
+    {
+      "id": "cpu.baseline.longrun.32",
+      "category": "cpu",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "32",
+        "--dist",
+        "balanced",
+        "--target",
+        "2000000",
+        "--seed",
+        "305430002"
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "cpu",
+        "sched"
+      ],
+      "presets": [
+        "cpu",
+        "full"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "cpu.contend.longrun.32",
+      "category": "cpu",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "32",
+        "--dist",
+        "balanced",
+        "--target",
+        "2000000",
+        "--seed",
+        "305430002"
+      ],
+      "background": [
+        {
+          "target": "cpu_burner",
+          "args": [
+            "--threads",
+            "4",
+            "--duration",
+            "20"
+          ]
+        }
+      ],
+      "timeoutSec": 600,
+      "labels": [
+        "cpu",
+        "sched"
+      ],
+      "presets": [
+        "cpu",
+        "full"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "soak.sched.balanced",
+      "category": "soak",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "128",
+        "--dist",
+        "balanced",
+        "--target",
+        "200000000",
+        "--seed",
+        "305440001"
+      ],
+      "timeoutSec": 2400,
+      "labels": [
+        "soak",
+        "sched"
+      ],
+      "presets": [
+        "soak"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "soak.sched.arrivals",
+      "category": "soak",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "128",
+        "--dist",
+        "high_arrivals",
+        "--target",
+        "200000000",
+        "--seed",
+        "305440002"
+      ],
+      "timeoutSec": 2400,
+      "labels": [
+        "soak",
+        "sched"
+      ],
+      "presets": [
+        "soak"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "soak.sched.short_long",
+      "category": "soak",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "128",
+        "--dist",
+        "short_long",
+        "--target",
+        "200000000",
+        "--seed",
+        "305440003"
+      ],
+      "timeoutSec": 2400,
+      "labels": [
+        "soak",
+        "sched"
+      ],
+      "presets": [
+        "soak"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "soak.sched.wait_wake",
+      "category": "soak",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "128",
+        "--dist",
+        "wait_wake",
+        "--target",
+        "200000000",
+        "--seed",
+        "305440004"
+      ],
+      "timeoutSec": 2400,
+      "labels": [
+        "soak",
+        "sched"
+      ],
+      "presets": [
+        "soak"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "soak-smoke.sched",
+      "category": "soak",
+      "target": "test_long_run_stability",
+      "args": [
+        "--size",
+        "32",
+        "--dist",
+        "balanced",
+        "--target",
+        "5000000",
+        "--seed",
+        "305440011"
+      ],
+      "timeoutSec": 300,
+      "labels": [
+        "soak",
+        "sched",
+        "smoke"
+      ],
+      "presets": [
+        "soak-smoke"
+      ],
+      "parser": "phaseb"
+    },
+    {
+      "id": "soak-smoke.io",
+      "category": "soak",
+      "target": "test_io_stress",
+      "args": [
+        "--size",
+        "32",
+        "--load",
+        "mixed",
+        "--duration",
+        "20000",
+        "--seed",
+        "305440012"
+      ],
+      "timeoutSec": 300,
+      "labels": [
+        "soak",
+        "io",
+        "smoke"
+      ],
+      "presets": [
+        "soak-smoke"
+      ],
+      "parser": "iostress"
+    }
+  ]
+}

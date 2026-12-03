@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DevosBuildRoot（工作流中间产物根目录）由构建入口设置；MSBuildProjectName（项目名）在项目内展开。 -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition="'$(DevosBuildRoot)' != ''">
+    <IntDir>$(DevosBuildRoot)$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+</Project>

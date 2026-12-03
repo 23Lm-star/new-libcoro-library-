@@ -1,0 +1,68 @@
+# Visual Studio 构建产物和用户状态
+.vs/
+Debug/
+Release/
+x64/
+Win32/
+**/Debug/
+**/Release/
+**/x64/
+**/Win32/
+*.obj
+*.pdb
+*.idb
+*.ipch
+*.pch
+*.ilk
+*.exe
+*.dll
+*.lib
+*.exp
+*.suo
+*.user
+*.tlog
+
+# 独立测试和性能验证的可再生运行时文件
+project-tools/tasks/*/runtime/
+
+# 测试私钥不进入版本控制
+*.key
+
+# development-os v1.7 bootstrap (2026-09-28)
+.codegraph/
+build/
+build-*/
+build-tests/
+tests/results/
+tests/build-bench/
+tests/legacy/build/
+
+build/evidence/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local development records and generated output
+/.agents/
+/.claude/
+/.archify/
+/.planning/
+/.vscode/
+/.development-companion/
+/AGENTS.md
+/CLAUDE.md
+/PRD.md
+/TODO.md
+/docs/analysis/
+/docs/changes/
+/docs/archive/
+/docs/面试*.md
+/docs/design/REQ-WEIGHTED-SCHED/aging-wait-decay-proposal.md
+/project-docs/
+/project-tools/
+/libcoro标准命名.md
+/libcoro-master/docs/PROJECT_KNOWLEDGE_GRAPH.md
+/libcoro-master/.dev-null
+/tests/bench/results/*.jsonl
+*.log
